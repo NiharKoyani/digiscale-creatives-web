@@ -21,3 +21,15 @@ IDs are generated from `DSINT` for interns or `DSEMP` for employees, the first a
 Public routes include `/`, `/about`, `/services`, `/work`, `/contact`, `/verification`, and `/verification/:certificateId`. Admin routes include `/admin/login` and `/admin`.
 
 Before deployment, configure HTTPS, set a private production database and persistent upload storage, and use strong environment secrets. The sample admin values are placeholders only.
+
+## Cloudflare deployment
+
+The Cloudflare Worker API uses D1 for records and R2 for uploaded certificate files. These resources are separate from the local Express/SQLite setup.
+
+1. Log in with `npx wrangler login`. Create a Cloudflare D1 database named `digiscale-certs` with `npx wrangler d1 create digiscale-certs`. Copy its returned database ID into `wrangler.jsonc`, replacing the all-zero placeholder.
+2. Create the R2 bucket with `npx wrangler r2 bucket create digiscale-certificate-files`.
+3. Apply the schema with `npx wrangler d1 migrations apply digiscale-certs --remote`.
+4. Add the admin secrets with `npx wrangler secret put ADMIN_EMAIL`, `npx wrangler secret put ADMIN_PASSWORD`, and `npx wrangler secret put JWT_SECRET`. Enter each value only when Wrangler prompts for it. Do not commit secrets.
+5. Deploy the site and API with `npm run cf:deploy`. Wrangler will show the deployed `workers.dev` URL.
+
+For local Worker development, copy `.dev.vars.example` to `.dev.vars`, enter development-only secret values, apply the schema locally with `npx wrangler d1 migrations apply digiscale-certs --local`, then run `npx wrangler dev`. D1 and R2 use local development bindings. The existing `.env`, Express API, and SQLite database continue to be for the local Node version.
