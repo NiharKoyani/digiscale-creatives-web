@@ -1,0 +1,9 @@
+{
+  "name": "digiscale-creatives",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "concurrently -k \"node server/index.js\" \"vite\"", "build": "vite build", "preview": "vite preview", "start": "node server/index.js", "reset-admin": "node server/reset-admin.js" },
+  "dependencies": { "@vitejs/plugin-react": "latest", "vite": "latest", "react": "latest", "react-dom": "latest", "motion": "latest", "react-router-dom": "latest", "express": "latest", "better-sqlite3": "latest", "bcryptjs": "latest", "jsonwebtoken": "latest", "multer": "latest", "dotenv": "latest", "concurrently": "latest" },
+  "devDependencies": {}
+}

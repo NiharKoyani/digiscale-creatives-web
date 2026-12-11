@@ -1,0 +1,14 @@
+{
+  "command": "dev",
+  "root": "/Users/niharpatel/Downloads/digiscale-creatives 2",
+  "configFile": null,
+  "mode": "development",
+  "pid": 18299,
+  "startTime": "darwin:Fri Dec 11 21:22:11 2026",
+  "urls": {
+    "local": [
+      "http://localhost:5173/"
+    ],
+    "network": []
+  }
+}
